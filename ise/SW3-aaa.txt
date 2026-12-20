@@ -1,0 +1,21 @@
+SW3#show running-config | section tacacs
+aaa group server tacacs+ ISE-GROUP
+ server name ISE
+ip tacacs source-interface Vlan10
+tacacs server ISE
+ address ipv4 10.0.60.50
+ key <REMOVED>
+SW3#show running-config | include aaa
+aaa new-model
+aaa group server tacacs+ ISE-GROUP
+aaa authentication login default group ISE-GROUP local
+aaa authentication login CONSOLE local
+aaa authorization exec default group ISE-GROUP local
+aaa authorization commands 1 default group ISE-GROUP local
+aaa authorization commands 15 default group ISE-GROUP local
+aaa accounting exec default start-stop group ISE-GROUP
+aaa accounting commands 1 default start-stop group ISE-GROUP
+aaa accounting commands 15 default start-stop group ISE-GROUP
+aaa session-id common
+SW3#show running-config | include username
+username admin secret <REMOVED>

@@ -1,0 +1,25 @@
+WLC1#show running-config | section tacacs
+aaa group server tacacs+ ISE-GROUP
+ server name ISE
+ip tacacs source-interface GigabitEthernet1
+tacacs server ISE
+ address ipv4 10.0.60.50
+ key <REMOVED>
+WLC1#show running-config | include aaa
+aaa new-model
+aaa group server tacacs+ ISE-GROUP
+aaa authentication login default group ISE-GROUP local
+aaa authentication login CONSOLE local
+aaa authorization exec default group ISE-GROUP local
+aaa authorization commands 1 SSH-AUTHZ group ISE-GROUP local
+aaa authorization commands 15 SSH-AUTHZ group ISE-GROUP local
+aaa accounting exec default start-stop group ISE-GROUP
+aaa accounting commands 1 SSH-ACCT start-stop group ISE-GROUP
+aaa accounting commands 15 SSH-ACCT start-stop group ISE-GROUP
+aaa session-id common
+ip http authentication aaa login-authentication default
+ip http authentication aaa exec-authorization default
+wireless aaa policy default-aaa-policy
+WLC1#show running-config | include username
+username admin secret <REMOVED>
+username admin secret <REMOVED>

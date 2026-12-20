@@ -1,0 +1,12 @@
+services:
+  oxidized:
+    image: oxidized/oxidized:latest
+    container_name: oxidized
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      - CONFIG_RELOAD_INTERVAL=600
+      - TZ=America/New_York
+    volumes:
+      - ./config:/home/oxidized/.config/oxidized

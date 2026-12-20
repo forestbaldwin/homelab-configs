@@ -1,0 +1,354 @@
+! Cisco IOS Software, C3560CX Software (C3560CX-UNIVERSALK9-M), Version 15.2(7)E14, RELEASE SOFTWARE (fc6)
+! 
+! Image: Software: C3560CX-UNIVERSALK9-M, 15.2(7)E14, RELEASE SOFTWARE (fc6)
+! Image: Compiled: Mon 23-Feb-26 03:00 by mcpre
+! Image: flash:c3560cx-universalk9-mz.152-7.E14.bin
+! Chassis type: WS-C3560CX-8PC-S
+! Memory: main 524288K
+! Processor ID: <REMOVED>
+! CPU: APM86XXX
+! Motherboard assembly number     : 73-100859-04
+! Motherboard serial number       : <REMOVED>
+! Motherboard revision number     : A0
+! 
+! VTP: VTP Version capable             : 1 to 3
+! VTP: VTP version running             : 1
+! VTP: VTP Domain Name                 : 
+! VTP: VTP Pruning Mode                : Disabled
+! VTP: VTP Traps Generation            : Disabled
+! VTP: Device ID                       : 501c.b0cf.7200
+! VTP: Feature VLAN:
+! VTP: --------------
+! VTP: VTP Operating Mode                : Transparent
+! VTP: Maximum VLANs supported locally   : 1005
+! VTP: Number of existing VLANs          : 14
+! VTP: Configuration Revision            : 0
+! VTP: MD5 digest                        : 0x08 0x3E 0x69 0x9A 0xAB 0xA2 0x82 0x2B 
+! VTP:                                     0x48 0xD2 0xC6 0x2B 0xFE 0xB9 0x46 0x2E 
+! 
+! NAME: "1", DESCR: "WS-C3560CX-8PC-S"
+! PID: WS-C3560CX-8PC-S  , VID: V03  , SN: <REMOVED>
+! 
+! 
+!
+! Last configuration change at 12:16:08 EST Wed Dec 9 2026 by forry
+! NVRAM config last updated at 12:22:07 EST Tue Dec 8 2026 by forry
+!
+version 15.2
+no service pad
+service timestamps debug datetime msec localtime show-timezone
+service timestamps log datetime msec localtime show-timezone
+service password-encryption
+!
+hostname SW3
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 9 <REMOVED>
+!
+username forry privilege 15 secret 9 <REMOVED>
+aaa new-model
+!
+!
+aaa group server tacacs+ ISE-GROUP
+ server name ISE
+!
+aaa authentication login default group ISE-GROUP local
+aaa authentication login CONSOLE local
+aaa authorization exec default group ISE-GROUP local 
+aaa authorization commands 1 default group ISE-GROUP local 
+aaa authorization commands 15 default group ISE-GROUP local 
+aaa accounting exec default start-stop group ISE-GROUP
+aaa accounting commands 1 default start-stop group ISE-GROUP
+aaa accounting commands 15 default start-stop group ISE-GROUP
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone EST -5 0
+clock summer-time EDT recurring
+system mtu routing 1500
+!
+!
+!
+!
+ip routing
+ip dhcp excluded-address 10.0.20.1 10.0.20.99
+ip dhcp excluded-address 10.0.20.200 10.0.20.254
+ip dhcp excluded-address 10.0.30.1 10.0.30.99
+ip dhcp excluded-address 10.0.30.200 10.0.30.254
+ip dhcp excluded-address 10.0.40.1 10.0.40.99
+ip dhcp excluded-address 10.0.40.200 10.0.40.254
+ip dhcp excluded-address 10.0.50.1 10.0.50.99
+ip dhcp excluded-address 10.0.50.200 10.0.50.254
+ip dhcp excluded-address 10.0.10.1 10.0.10.149
+ip dhcp excluded-address 10.0.10.200 10.0.10.254
+!
+ip dhcp pool VLAN20
+ network 10.0.20.0 255.255.255.0
+ default-router 10.0.20.1 
+ dns-server 10.0.60.40 
+!
+ip dhcp pool VLAN30
+ network 10.0.30.0 255.255.255.0
+ default-router 10.0.30.1 
+ dns-server 10.0.60.40 
+!
+ip dhcp pool VLAN40
+ network 10.0.40.0 255.255.255.0
+ default-router 10.0.40.1 
+ dns-server 10.0.60.40 
+!
+ip dhcp pool VLAN50
+ network 10.0.50.0 255.255.255.0
+ default-router 10.0.50.1 
+ dns-server 10.0.60.40 
+ lease 0 4
+!
+ip dhcp pool VLAN10
+ network 10.0.10.0 255.255.255.0
+ default-router 10.0.10.1 
+ dns-server 10.0.60.40 
+ option 43 hex f104.0a00.0a14
+!
+ip dhcp pool AP1-MAIN
+ host 10.0.10.199 255.255.255.0
+ client-identifier 0100.f663.736d.cc
+!
+ip dhcp pool AP2-OFFICE
+ host 10.0.10.198 255.255.255.0
+ client-identifier 0100.2a10.3496.e2
+!
+ip dhcp pool HOME-SERVER
+ host 10.0.20.100 255.255.255.0
+ client-identifier 0198.b785.242d.fa
+!
+!
+ip dhcp snooping vlan 10,20,30,40,50,60
+no ip dhcp snooping information option
+ip dhcp snooping
+no ip domain-lookup
+ip domain-name home.lab
+vtp mode transparent
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 1,10,20,30,40,50,60,70,99,999 priority 4096
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+vlan 10
+ name MGMT
+!
+vlan 20
+ name WIRED
+!
+vlan 30
+ name WIFI
+!
+vlan 40
+ name IOT
+!
+vlan 50
+ name GUEST
+!
+vlan 60
+ name SERVERS
+!
+vlan 70
+ name OUTSIDE
+!
+vlan 99
+ name NATIVE
+!
+vlan 999
+ name PARKING
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,20,30,40,50,60,70
+ switchport trunk native vlan 99
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface GigabitEthernet0/1
+ description UNUSED
+ switchport access vlan 20
+ switchport mode access
+ load-interval 30
+!
+interface GigabitEthernet0/2
+ switchport access vlan 60
+ switchport mode access
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface GigabitEthernet0/3
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/4
+ description HYPERV-LAB-TRUNK
+ switchport trunk allowed vlan 10,60
+ switchport trunk native vlan 99
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/5
+ description AP-3802
+ switchport trunk allowed vlan 10,30,40,50
+ switchport trunk native vlan 10
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/6
+ description AP-3802
+ switchport trunk allowed vlan 10,30,40,50
+ switchport trunk native vlan 10
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree portfast edge trunk
+!
+interface GigabitEthernet0/7
+ description SERVER-HOST
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast edge
+!
+interface GigabitEthernet0/8
+ description OFFICE-DESKTOP
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast edge
+!
+interface GigabitEthernet0/9
+ switchport trunk allowed vlan 10,20,30,40,50,60,70
+ switchport trunk native vlan 99
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ channel-group 1 mode active
+ ip dhcp snooping trust
+!
+interface GigabitEthernet0/10
+ switchport trunk allowed vlan 10,20,30,40,50,60,70
+ switchport trunk native vlan 99
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ channel-group 1 mode active
+ ip dhcp snooping trust
+!
+interface GigabitEthernet0/11
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/12
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ ip address 10.0.10.1 255.255.255.0
+!
+interface Vlan20
+ ip address 10.0.20.1 255.255.255.0
+!
+interface Vlan30
+ ip address 10.0.30.1 255.255.255.0
+!
+interface Vlan40
+ ip address 10.0.40.1 255.255.255.0
+ ip access-group IOT-IN in
+!
+interface Vlan50
+ ip address 10.0.50.1 255.255.255.0
+ ip access-group GUEST-IN in
+!
+interface Vlan60
+ ip address 10.0.60.1 255.255.255.0
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 10.0.60.40
+ip ssh version 2
+ip tacacs source-interface Vlan10
+!
+ip access-list extended GUEST-IN
+ permit udp any host 10.0.50.1 eq bootps
+ permit udp any host 10.0.60.40 eq domain
+ permit tcp any host 10.0.60.40 eq domain
+ deny   ip any 10.0.0.0 0.0.255.255
+ permit ip any any
+ip access-list extended IOT-IN
+ permit udp any host 10.0.40.1 eq bootps
+ permit udp any host 10.0.60.40 eq domain
+ permit tcp any host 10.0.60.40 eq domain
+ deny   ip any 10.0.0.0 0.0.255.255
+ permit ip any any
+!
+logging origin-id hostname
+logging source-interface Vlan10
+logging host 10.0.60.40
+!
+!
+tacacs server ISE
+ address ipv4 10.0.60.50
+ key 7 <REMOVED>
+!
+!
+banner motd ^CUnauthorized Access Prohibited^C
+!
+line con 0
+ exec-timeout 30 0
+ logging synchronous
+ login authentication CONSOLE
+ speed 115200
+line vty 0 4
+ exec-timeout 0 0
+ transport input ssh
+line vty 5 15
+ exec-timeout 0 0
+ transport input ssh
+!
+ntp server 10.0.60.40
+!
+end

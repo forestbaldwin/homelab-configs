@@ -1,0 +1,463 @@
+! Cisco IOS XE Software, Version 17.18.04a
+! 
+! Image: Software: C9800-CL-K9_IOSXE, 17.18.4a, RELEASE SOFTWARE (fc1)
+! Image: Compiled: Fri 31-Jul-26 23:50 by mcpre
+! Image: bootflash:packages.conf
+! Chassis type: C9800-CL
+! Memory: main 4019208K/3075K
+! Processor ID: <REMOVED>
+! CPU: VXE
+! Memory: nvram 32768K
+! 
+! VTP: VTP Version capable             : 1 to 3
+! VTP: VTP version running             : 1
+! VTP: VTP Domain Name                 : 
+! VTP: VTP Pruning Mode                : Disabled (Operationally Disabled)
+! VTP: VTP Traps Generation            : Disabled
+! VTP: Device ID                       : 001e.494e.dc00
+! VTP: Feature VLAN:
+! VTP: --------------
+! VTP: VTP Operating Mode                : Off
+! VTP: Maximum VLANs supported locally   : 1005
+! VTP: Number of existing VLANs          : 5
+! VTP: Configuration Revision            : 0
+! VTP: MD5 digest                        : 0x57 0xCD 0x40 0x65 0x63 0x59 0x47 0xBD 
+! VTP:                                     0x56 0x9D 0x4A 0x3E 0xA5 0x69 0x35 0xBC 
+! 
+! NAME: "Chassis", DESCR: "C9800-CL Chassis"
+! PID: C9800-CL-K9       , VID: V00  , SN: <REMOVED>
+! 
+! NAME: "module R0", DESCR: "Cisco C9800-CL Route Processor"
+! PID: C9800-CL-K9       , VID: V00  , SN: <REMOVED>
+! 
+! NAME: "module F0", DESCR: "Cisco C9800-CL Embedded Services Processor"
+! PID: C9800-CL-K9       , VID:      , SN:            
+! 
+! 
+!
+! Last configuration change at 20:40:56 EST Wed Dec 2 2026 by forry
+! NVRAM config last updated at 20:45:50 EST Wed Dec 2 2026 by forry
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+platform qfp utilization monitor load 80
+platform sslvpn use-pd
+platform console virtual
+!
+hostname WLC1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa group server tacacs+ ISE-GROUP
+ server name ISE
+!
+aaa authentication login default group ISE-GROUP local
+aaa authentication login CONSOLE local
+aaa authorization exec default group ISE-GROUP local 
+aaa authorization commands 1 SSH-AUTHZ group ISE-GROUP local 
+aaa authorization commands 15 SSH-AUTHZ group ISE-GROUP local 
+aaa accounting exec default start-stop group ISE-GROUP
+aaa accounting commands 1 SSH-ACCT start-stop group ISE-GROUP
+aaa accounting commands 15 SSH-ACCT start-stop group ISE-GROUP
+!
+!
+aaa session-id common
+clock timezone EST -5 0
+clock summer-time EDT recurring
+clock calendar-valid
+vtp mode off
+!
+!
+!
+!
+!
+!
+!
+ip name-server 10.0.60.40
+ip domain name home.lab
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+!
+!
+!
+!
+!
+!
+product-analytics
+!
+crypto pki server WLC_CA
+ database archive pkcs12 password 7 <REMOVED>
+ issuer-name O=Cisco Virtual Wireless LAN Controller, CN=CA-vWLC_WLC1
+ grant auto
+ hash sha256
+ lifetime certificate 3652
+ lifetime ca-certificate 3652
+ shutdown
+!
+crypto pki trustpoint TP-self-signed-2697273401
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2697273401
+ revocation-check none
+ rsakeypair TP-self-signed-2697273401
+ hash sha512
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+ hash sha512
+!
+crypto pki trustpoint WLC_CA
+ revocation-check crl
+ rsakeypair WLC_CA
+ hash sha512
+!
+crypto pki trustpoint WLC1_WLC_TP
+ enrollment url http://10.0.10.20:80
+ serial-number
+ password 7 <REMOVED>
+ subject-name O=Cisco Virtual Wireless LAN Controller, CN=WLC1_WLC_TP
+ revocation-check crl
+ rsakeypair RSA_WLC1_WLC_TP
+ hash sha256
+ eku request server-auth client-auth 
+!
+!
+crypto pki certificate chain TP-self-signed-2697273401
+ certificate self-signed 01
+  <certificate data removed>
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  <certificate data removed>
+  	quit
+crypto pki certificate chain WLC_CA
+ certificate ca 01
+  <certificate data removed>
+  	quit
+crypto pki certificate chain WLC1_WLC_TP
+ certificate 02
+  <certificate data removed>
+  	quit
+ certificate ca 01
+  <certificate data removed>
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid C9800-CL-K9 sn <REMOVED>
+diagnostic bootup level minimal
+memory free low-watermark processor 124403
+!
+!
+!
+enable secret 9 <REMOVED>
+!
+username admin privilege 15 secret 9 <REMOVED>
+username forry privilege 15 secret 9 <REMOVED>
+!
+redundancy
+ mode sso
+!
+crypto engine compliance shield disable
+!
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+!
+class-map match-any AVC-Reanchor-Class
+ match protocol cisco-jabber-audio
+ match protocol cisco-jabber-video
+ match protocol webex-media
+ match protocol webex-app-sharing
+ match protocol webex-control
+ match protocol webex-meeting
+ match protocol wifi-calling
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet1
+ no switchport
+ ip address 10.0.10.20 255.255.255.0
+ negotiation auto
+!
+interface Vlan1
+ no ip address
+!
+ip forward-protocol nd
+ip http server
+ip http authentication aaa login-authentication default
+ip http authentication aaa exec-authorization default
+ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 10.0.10.1
+ip tacacs source-interface GigabitEthernet1 
+ip ssh bulk-mode 131072
+!
+!
+tacacs server ISE
+ address ipv4 10.0.60.50
+ key 7 <REMOVED>
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+line con 0
+ activation-character 13
+ login authentication CONSOLE
+ stopbits 1
+line vty 0 4
+ activation-character 13
+ authorization commands 1 SSH-AUTHZ
+ authorization commands 15 SSH-AUTHZ
+ accounting commands 1 SSH-ACCT
+ accounting commands 15 SSH-ACCT
+ transport input ssh
+line vty 5 15
+ activation-character 13
+ authorization commands 1 SSH-AUTHZ
+ authorization commands 15 SSH-AUTHZ
+ accounting commands 1 SSH-ACCT
+ accounting commands 15 SSH-ACCT
+ transport input ssh
+!
+ntp server 10.0.60.40
+!
+!
+!
+!
+!
+!
+wireless aaa policy default-aaa-policy
+wireless cts-sxp profile default-sxp-profile
+wireless management trustpoint WLC1_WLC_TP
+wireless management interface GigabitEthernet1
+wireless profile airtime-fairness default-atf-policy 0
+wireless profile dot11be default-dot11be-profile
+ description "Default 802.11be profile"
+wireless profile flex LAB-FLEX
+ ip http client proxy 0.0.0.0 0
+ native-vlan-id 10
+ vlan-name IOT
+  vlan-id 40
+ vlan-name WIFI
+  vlan-id 30
+ vlan-name GUEST
+  vlan-id 50
+wireless profile flex default-flex-profile
+ description "default flex profile"
+wireless profile mesh default-mesh-profile
+ description "default mesh profile"
+wireless profile multi-bssid default-multi-bssid-profile
+ description "Default multi bssid profile"
+wireless profile radio default-radio-profile
+ description "Preconfigured default radio profile"
+wireless profile policy LAB-PSK-POL
+ no central dhcp
+ no central switching
+ vlan 30
+ no shutdown
+wireless profile policy default-policy-profile
+ description "default policy profile"
+wireless tag site LAB-SITE
+ no local-site
+ flex-profile LAB-FLEX
+wireless tag site default-site-tag
+ description "default site tag"
+wireless tag policy LAB-POLICY
+ wlan LAB-PSK policy LAB-PSK-POL
+wireless tag policy default-policy-tag
+ description "default policy-tag"
+wireless tag rf default-rf-tag
+ description "default RF tag"
+wireless fabric control-plane default-control-plane
+ description "default control plane name"
+wireless country US
+wlan LAB-PSK 1 LAB-PSK
+ security wpa psk set-key ascii 0 <REMOVED>
+ no security wpa akm dot1x
+ security wpa akm psk
+ no shutdown
+ap dot11 24ghz rf-profile Low_Client_Density_rf_24gh
+ coverage data rssi threshold -90
+ coverage level 2
+ coverage voice rssi threshold -90
+ description "pre configured Low Client Density rfprofile for 2.4gh radio"
+ high-density rx-sop threshold low
+ rate RATE_12M supported
+ rate RATE_24M supported
+ rate RATE_6M supported
+ tx-power v1 threshold -65
+ no shutdown
+ap dot11 24ghz rf-profile High_Client_Density_rf_24gh
+ description "pre configured High Client Density rfprofile for 2.4gh radio"
+ high-density rx-sop threshold medium
+ rate RATE_11M disable
+ rate RATE_12M mandatory
+ rate RATE_1M disable
+ rate RATE_24M supported
+ rate RATE_2M disable
+ rate RATE_5_5M disable
+ rate RATE_6M disable
+ tx-power min 7
+ no shutdown
+ap dot11 24ghz rf-profile Typical_Client_Density_rf_24gh
+ description "pre configured Typical Client Density rfprofile for 2.4gh radio"
+ rate RATE_11M disable
+ rate RATE_12M mandatory
+ rate RATE_1M disable
+ rate RATE_24M supported
+ rate RATE_2M disable
+ rate RATE_5_5M disable
+ rate RATE_6M disable
+ no shutdown
+ap dot11 24ghz dot11n a-mpdu tx priority 0
+ap dot11 24ghz dot11n a-mpdu tx priority 1
+ap dot11 24ghz dot11n a-mpdu tx priority 2
+ap dot11 24ghz dot11n a-mpdu tx priority 3
+ap dot11 24ghz dot11n a-mpdu tx priority 4
+ap dot11 24ghz dot11n a-mpdu tx priority 5
+no ap dot11 24ghz dot11n a-mpdu tx priority 6
+no ap dot11 24ghz dot11n a-mpdu tx priority 7
+ap dot11 24ghz dot11n a-msdu tx priority 0
+ap dot11 24ghz dot11n a-msdu tx priority 1
+ap dot11 24ghz dot11n a-msdu tx priority 2
+ap dot11 24ghz dot11n a-msdu tx priority 3
+ap dot11 24ghz dot11n a-msdu tx priority 4
+ap dot11 24ghz dot11n a-msdu tx priority 5
+no ap dot11 24ghz dot11n a-msdu tx priority 6
+no ap dot11 24ghz dot11n a-msdu tx priority 7
+ap dot11 24ghz rate RATE_12M supported
+ap dot11 24ghz rate RATE_24M supported
+ap dot11 24ghz rate RATE_6M supported
+ap dot11 6ghz rf-profile default-rf-profile-6ghz
+ description "default rfprofile for 6GHz radio"
+ rate RATE_12M mandatory
+ rate RATE_24M mandatory
+ rate RATE_6M mandatory
+ no shutdown
+ap dot11 5ghz rf-profile Low_Client_Density_rf_5gh
+ coverage data rssi threshold -90
+ coverage level 2
+ coverage voice rssi threshold -90
+ description "pre configured Low Client Density rfprofile for 5gh radio"
+ high-density rx-sop threshold low
+ rate RATE_12M mandatory
+ rate RATE_24M mandatory
+ rate RATE_6M mandatory
+ tx-power v1 threshold -60
+ no shutdown
+ap dot11 5ghz rf-profile High_Client_Density_rf_5gh
+ description "pre configured High Client Density rfprofile for 5gh radio"
+ high-density rx-sop threshold medium
+ rate RATE_12M mandatory
+ rate RATE_24M mandatory
+ rate RATE_6M disable
+ rate RATE_9M disable
+ tx-power min 7
+ tx-power v1 threshold -65
+ no shutdown
+ap dot11 5ghz rf-profile Typical_Client_Density_rf_5gh
+ description "pre configured Typical Density rfprofile for 5gh radio"
+ rate RATE_12M mandatory
+ rate RATE_24M mandatory
+ rate RATE_6M mandatory
+ no shutdown
+ap dot11 5ghz dot11n a-mpdu tx priority 0
+ap dot11 5ghz dot11n a-mpdu tx priority 1
+ap dot11 5ghz dot11n a-mpdu tx priority 2
+ap dot11 5ghz dot11n a-mpdu tx priority 3
+ap dot11 5ghz dot11n a-mpdu tx priority 4
+ap dot11 5ghz dot11n a-mpdu tx priority 5
+no ap dot11 5ghz dot11n a-mpdu tx priority 6
+no ap dot11 5ghz dot11n a-mpdu tx priority 7
+ap dot11 5ghz dot11n a-msdu tx priority 0
+ap dot11 5ghz dot11n a-msdu tx priority 1
+ap dot11 5ghz dot11n a-msdu tx priority 2
+ap dot11 5ghz dot11n a-msdu tx priority 3
+ap dot11 5ghz dot11n a-msdu tx priority 4
+ap dot11 5ghz dot11n a-msdu tx priority 5
+no ap dot11 5ghz dot11n a-msdu tx priority 6
+no ap dot11 5ghz dot11n a-msdu tx priority 7
+ap dot11 5ghz rate RATE_12M mandatory
+ap dot11 5ghz rate RATE_24M mandatory
+ap dot11 5ghz rate RATE_6M mandatory
+ap dot11 6ghz a-mpdu tx priority 0
+ap dot11 6ghz a-mpdu tx priority 1
+ap dot11 6ghz a-mpdu tx priority 2
+ap dot11 6ghz a-mpdu tx priority 3
+ap dot11 6ghz a-mpdu tx priority 4
+ap dot11 6ghz a-mpdu tx priority 5
+no ap dot11 6ghz a-mpdu tx priority 6
+no ap dot11 6ghz a-mpdu tx priority 7
+ap dot11 6ghz a-msdu tx priority 0
+ap dot11 6ghz a-msdu tx priority 1
+ap dot11 6ghz a-msdu tx priority 2
+ap dot11 6ghz a-msdu tx priority 3
+ap dot11 6ghz a-msdu tx priority 4
+ap dot11 6ghz a-msdu tx priority 5
+no ap dot11 6ghz a-msdu tx priority 6
+no ap dot11 6ghz a-msdu tx priority 7
+ap dot11 6ghz rrm monitor measurement 600
+ap tag-source-priority 2 source filter
+ap tag-source-priority 3 source ap
+ap profile default-ap-profile
+ description "default ap profile"
+ap 002a.1034.96e2
+ policy-tag LAB-POLICY
+ site-tag LAB-SITE
+ap 00f6.6373.6dcc
+ policy-tag LAB-POLICY
+ site-tag LAB-SITE
+end
